@@ -18,3 +18,8 @@
 
 # Modify hostname
 #sed -i 's/OpenWrt/P3TERX-Router/g' package/base-files/files/bin/config_generate
+
+# Fix missing Linux 6.18 Kconfig symbol on msm89xx so syncconfig never prompts interactively
+for f in target/linux/msm89xx/config-*; do
+  [ -f "$f" ] && ! grep -q 'CONFIG_CRYPTO_DEV_QCOM_RNG' "$f" && echo 'CONFIG_CRYPTO_DEV_QCOM_RNG=y' >> "$f"
+done
