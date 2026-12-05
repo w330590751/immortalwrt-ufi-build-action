@@ -24,3 +24,11 @@ git clone https://github.com/lkiuyu/luci-app-cpu-perf package/luci-app-cpu-perf
 git clone https://github.com/lkiuyu/luci-app-cpu-status package/luci-app-cpu-status
 git clone https://github.com/lkiuyu/luci-app-temp-status package/luci-app-temp-status
 git clone https://github.com/lkiuyu/DbusSmsForwardCPlus package/DbusSmsForwardCPlus
+
+# Restore package/libs/libffi (moved from packages feed to core in upstream immortalwrt)
+if [ ! -d package/libs/libffi ]; then
+  git clone --depth=1 --filter=blob:none --sparse https://github.com/immortalwrt/immortalwrt.git /tmp/immortalwrt-libffi
+  git -C /tmp/immortalwrt-libffi sparse-checkout set package/libs/libffi
+  cp -a /tmp/immortalwrt-libffi/package/libs/libffi package/libs/libffi
+  rm -rf /tmp/immortalwrt-libffi
+fi
