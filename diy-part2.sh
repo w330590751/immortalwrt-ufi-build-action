@@ -21,5 +21,8 @@
 
 # Fix missing Linux 6.18 Kconfig symbol on msm89xx so syncconfig never prompts interactively
 for f in target/linux/msm89xx/config-*; do
-  [ -f "$f" ] && ! grep -q 'CONFIG_CRYPTO_DEV_QCOM_RNG' "$f" && echo 'CONFIG_CRYPTO_DEV_QCOM_RNG=y' >> "$f"
+  if [ -f "$f" ] && ! grep -q 'CONFIG_CRYPTO_DEV_QCOM_RNG' "$f"; then
+    echo 'CONFIG_CRYPTO_DEV_QCOM_RNG=y' >> "$f"
+  fi
 done
+exit 0
